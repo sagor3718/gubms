@@ -18,7 +18,6 @@ const customError_1 = __importDefault(require("../../error/customError"));
 const user_model_1 = require("../user/user.model");
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const config_1 = require("../../config");
-const email_config_1 = require("../email/email.config");
 //create user
 const createUser = (userData) => __awaiter(void 0, void 0, void 0, function* () {
     // Check if uId already exists
@@ -27,12 +26,12 @@ const createUser = (userData) => __awaiter(void 0, void 0, void 0, function* () 
         throw new customError_1.default(`User with uId ${userData.uId} already exists`, 400);
     }
     const User = yield user_model_1.user.create(userData);
-    const email = User === null || User === void 0 ? void 0 : User.email;
-    const verificationCode = User === null || User === void 0 ? void 0 : User.verificationCode;
+    // const email = User?.email;
+    // const verificationCode = User?.verificationCode;
     const token = jsonwebtoken_1.default.sign({ id: User === null || User === void 0 ? void 0 : User._id }, config_1.config.JWT_SECRET, {
         expiresIn: `30d`,
     });
-    (0, email_config_1.SendEmail)(email, verificationCode);
+    // SendEmail(email as any, verificationCode);
     return { User, token };
 });
 const loginUserById = (uId, password) => __awaiter(void 0, void 0, void 0, function* () {
@@ -59,7 +58,7 @@ const loginUserById = (uId, password) => __awaiter(void 0, void 0, void 0, funct
 });
 const EmailVerification = (data) => __awaiter(void 0, void 0, void 0, function* () {
     const { email, verificationCode } = data;
-    console.log(email, verificationCode);
+    // console.log(email, verificationCode);
     const findEmail = yield user_model_1.user.findOne({ email: email });
     if (!findEmail) {
         throw new customError_1.default("User is not available", 404);
@@ -93,7 +92,7 @@ const updateExpireVerificationCode = (email) => __awaiter(void 0, void 0, void 0
     if (!updateVerificationCode) {
         throw new customError_1.default("Verification code has not been updated ", 404);
     }
-    (0, email_config_1.SendEmail)(email, newVerificationCode);
+    // SendEmail(email, newVerificationCode);
     return updateVerificationCode;
 });
 const updatePassword = (email, currentPass, newPass) => __awaiter(void 0, void 0, void 0, function* () {

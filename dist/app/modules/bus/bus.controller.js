@@ -15,8 +15,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.BusController = void 0;
 const http_status_1 = __importDefault(require("http-status"));
 const asyncHandler_1 = require("../../utils/asyncHandler");
-const bus_services_1 = require("./bus.services");
 const bus_model_1 = require("./bus.model");
+const bus_services_1 = require("./bus.services");
 // get all the bus information from db
 const GetAllBusInfo = (0, asyncHandler_1.asyncHandler)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const result = yield bus_services_1.BusServices.GetAllBusInfo();
@@ -48,16 +48,6 @@ const GetBusInfoById = (0, asyncHandler_1.asyncHandler)((req, res) => __awaiter(
     });
 }));
 // get the bus information by destination
-const GetBusInfoByDes = (0, asyncHandler_1.asyncHandler)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const { des } = req.params;
-    const convertedDes = des.replace(/-/g, " ");
-    const result = yield bus_services_1.BusServices.GetBusInfoByDestination(convertedDes);
-    res.status(http_status_1.default.OK).json({
-        status: "Success",
-        message: "All Bus Information Are Shown",
-        data: result,
-    });
-}));
 // create new bus information
 const PostBusInfo = (0, asyncHandler_1.asyncHandler)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const busInfo = req.body;
@@ -161,5 +151,4 @@ exports.BusController = {
     GetBusInfo,
     GetBusInfoById,
     getBusRouteSummary,
-    GetBusInfoByDes,
 };

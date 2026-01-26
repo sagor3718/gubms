@@ -18,17 +18,14 @@ const config_1 = require("../../config");
 const emailTemplete_1 = require("./emailTemplete");
 // Create transporter with better configuration
 const transporter = nodemailer_1.default.createTransport({
-    host: "smtp.gmail.com",
-    port: 587,
-    secure: false,
+    service: "gmail", // Use 'service' instead of host/port
     auth: {
         user: config_1.config.Gmail,
         pass: config_1.config.EmailPass,
     },
-    // Add connection timeout
-    connectionTimeout: 10000,
-    // Add greeting timeout
-    greetingTimeout: 10000,
+    tls: {
+        rejectUnauthorized: false,
+    },
 });
 // Verify transporter on startup
 transporter.verify(function (error, success) {

@@ -4,8 +4,7 @@ import { user } from "../user/user.model";
 import jwt from "jsonwebtoken";
 import { config } from "../../config";
 import { UserZodTypes } from "../user/user.zodValidation";
-import { SendEmail } from "../email/email.config";
-import { emit } from "process";
+
 
 //create user
 const createUser = async (userData: UserZodTypes) => {
@@ -18,14 +17,14 @@ const createUser = async (userData: UserZodTypes) => {
 
   const User = await user.create(userData);
 
-  const email = User?.email;
-  const verificationCode = User?.verificationCode;
+  // const email = User?.email;
+  // const verificationCode = User?.verificationCode;
 
   const token = jwt.sign({ id: User?._id }, config.JWT_SECRET as string, {
     expiresIn: `30d`,
   });
 
-  SendEmail(email as any, verificationCode);
+  // SendEmail(email as any, verificationCode);
   return { User, token };
 };
 
@@ -66,7 +65,7 @@ type EmailData = {
 
 const EmailVerification = async (data: EmailData) => {
   const { email, verificationCode } = data;
-  console.log(email, verificationCode);
+  // console.log(email, verificationCode);
 
   const findEmail = await user.findOne({ email: email });
 
@@ -118,7 +117,7 @@ const updateExpireVerificationCode = async (email: any) => {
   if (!updateVerificationCode) {
     throw new customError("Verification code has not been updated ", 404);
   }
-  SendEmail(email, newVerificationCode);
+  // SendEmail(email, newVerificationCode);
 
   return updateVerificationCode;
 };
